@@ -149,43 +149,46 @@ function draw(){
   ctx.fillStyle='#3B4A42';ctx.font='500 21px Inter';ctx.fillText('College of Forestry, Kerala Agricultural University, Thrissur',88,532);
   // divider
   const dy=616;['#3F9F70','#006598','#980000'].forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(X+IW*i/3,dy-3,IW/3+1,6)});
-  // ribbon
-  ctx.font='600 22px "IBM Plex Mono"';const rt=p?'I AM PARTICIPATING':'BEST WISHES';
-  let tw=0;[...rt].forEach(c=>tw+=ctx.measureText(c).width+4);tw-=4;
-  ctx.save();ctx.shadowColor='rgba(0,0,0,.2)';ctx.shadowBlur=14;ctx.shadowOffsetY=6;rr(78,dy-25,tw+58,50,25);ctx.fillStyle=ac;ctx.fill();ctx.restore();
-  ctx.fillStyle='#fff';spaced(rt,78+29,dy+8,4);
+  // big badge on the divider
+  const rt=p?'I AM PARTICIPATING':'BEST WISHES';
+  ctx.font='800 46px "Bricolage Grotesque"';
+  let tw=0;[...rt].forEach(c=>tw+=ctx.measureText(c).width+2);tw-=2;
+  const bwid=tw+96,bh=88,bx=540-bwid/2;
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=20;ctx.shadowOffsetY=8;rr(bx,dy-bh/2,bwid,bh,bh/2);ctx.fillStyle=ac;ctx.fill();ctx.restore();
+  ctx.lineWidth=5;ctx.strokeStyle='#fff';rr(bx+7,dy-bh/2+7,bwid-14,bh-14,(bh-14)/2);ctx.stroke();
+  ctx.fillStyle='#fff';spaced(rt,540,dy+16,2,'center');
   // decorations beside avatar
-  const cx=540,cy=dy+40+160;
-  if(imgs.bfly){ctx.save();ctx.translate(190,dy+190);ctx.rotate(-12*Math.PI/180);const bw=190,bh=imgs.bfly.height*bw/imgs.bfly.width;ctx.drawImage(imgs.bfly,-bw/2,-bh/2,bw,bh);ctx.restore();}
-  if(imgs.dfly){ctx.save();ctx.translate(890,dy+215);ctx.rotate(14*Math.PI/180);const bw=190,bh=imgs.dfly.height*bw/imgs.dfly.width;ctx.drawImage(imgs.dfly,-bw/2,-bh/2,bw,bh);ctx.restore();}
+  const R=148,cx=540,cy=dy+218;
+  if(imgs.bfly){ctx.save();ctx.translate(185,cy-10);ctx.rotate(-12*Math.PI/180);const bw=190,bh2=imgs.bfly.height*bw/imgs.bfly.width;ctx.drawImage(imgs.bfly,-bw/2,-bh2/2,bw,bh2);ctx.restore();}
+  if(imgs.dfly){ctx.save();ctx.translate(895,cy+10);ctx.rotate(14*Math.PI/180);const bw=190,bh2=imgs.dfly.height*bw/imgs.dfly.width;ctx.drawImage(imgs.dfly,-bw/2,-bh2/2,bw,bh2);ctx.restore();}
   // avatar
-  ctx.save();ctx.shadowColor='rgba(0,0,0,.2)';ctx.shadowBlur=30;ctx.shadowOffsetY=12;ctx.beginPath();ctx.arc(cx,cy,178,0,Math.PI*2);ctx.fillStyle=ac;ctx.fill();ctx.restore();
-  ctx.beginPath();ctx.arc(cx,cy,170,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
-  ctx.save();ctx.beginPath();ctx.arc(cx,cy,160,0,Math.PI*2);ctx.clip();
-  if(photo){const s=Math.max(320/photo.width,320/photo.height),pw=photo.width*s,ph=photo.height*s;ctx.drawImage(photo,cx-pw/2,cy-ph/2,pw,ph);}
-  else{const gg=ctx.createLinearGradient(cx-160,cy-160,cx+160,cy+160);gg.addColorStop(0,'#3F9F70');gg.addColorStop(1,'#006598');ctx.fillStyle=gg;ctx.fillRect(cx-160,cy-160,320,320);
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.2)';ctx.shadowBlur=30;ctx.shadowOffsetY=12;ctx.beginPath();ctx.arc(cx,cy,R+18,0,Math.PI*2);ctx.fillStyle=ac;ctx.fill();ctx.restore();
+  ctx.beginPath();ctx.arc(cx,cy,R+10,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.clip();
+  if(photo){const s=Math.max(2*R/photo.width,2*R/photo.height),pw=photo.width*s,ph=photo.height*s;ctx.drawImage(photo,cx-pw/2,cy-ph/2,pw,ph);}
+  else{const gg=ctx.createLinearGradient(cx-R,cy-R,cx+R,cy+R);gg.addColorStop(0,'#3F9F70');gg.addColorStop(1,'#006598');ctx.fillStyle=gg;ctx.fillRect(cx-R,cy-R,2*R,2*R);
     const ini=(D.name||D.login).split(/\s+/).filter(w=>w&&!/\.$/.test(w)).map(w=>w[0]).slice(0,2).join('').toUpperCase();
-    ctx.fillStyle='#fff';ctx.font='800 130px "Bricolage Grotesque"';ctx.textAlign='center';ctx.fillText(ini,cx,cy+46);ctx.textAlign='left';}
+    ctx.fillStyle='#fff';ctx.font='800 120px "Bricolage Grotesque"';ctx.textAlign='center';ctx.fillText(ini,cx,cy+42);ctx.textAlign='left';}
   ctx.restore();
   // name & username
   ctx.textAlign='center';ctx.fillStyle='#17211C';
-  const nm=D.name||D.login;fitFont(nm,800,46,'"Bricolage Grotesque"',880);ctx.fillText(nm,540,dy+374+44);
-  ctx.fillStyle='#74AC00';ctx.font='600 26px "IBM Plex Mono"';ctx.fillText('@'+D.login,540,dy+374+82);
+  const nm=D.name||D.login;fitFont(nm,800,46,'"Bricolage Grotesque"',880);ctx.fillText(nm,540,cy+R+18+50);
+  ctx.fillStyle='#74AC00';ctx.font='600 26px "IBM Plex Mono"';ctx.fillText('@'+D.login,540,cy+R+18+86);
   // stats
   const st=[['obs',D.obs,'OBSERVATIONS'],['sp',D.species,'SPECIES'],['id',D.ids,'IDENTIFICATIONS']];
-  const sy=dy+466, cols=[239,540,841];
-  st.forEach((s,i)=>{const x=cols[i];rr(x-31,sy,62,62,14);ctx.fillStyle='#74AC00';ctx.fill();
-    ctx.save();ctx.translate(x-18,sy+13);ctx.scale(1.5,1.5);ctx.fillStyle='#fff';ctx.fill(new Path2D(ICONS[s[0]]));ctx.restore();
-    ctx.fillStyle='#17211C';ctx.font='800 46px "Bricolage Grotesque"';ctx.fillText(fmt(s[1]),x,sy+62+52);
-    ctx.fillStyle='#3B4A42';ctx.font='600 15px "IBM Plex Mono"';spaced(s[2],x,sy+62+78,2.4,'center');});
+  const sy=cy+R+18+104, cols=[239,540,841];
+  st.forEach((s,i)=>{const x=cols[i];rr(x-27,sy,54,54,12);ctx.fillStyle='#74AC00';ctx.fill();
+    ctx.save();ctx.translate(x-15.6,sy+11.4);ctx.scale(1.3,1.3);ctx.fillStyle='#fff';ctx.fill(new Path2D(ICONS[s[0]]));ctx.restore();
+    ctx.fillStyle='#17211C';ctx.font='800 42px "Bricolage Grotesque"';ctx.fillText(fmt(s[1]),x,sy+54+44);
+    ctx.fillStyle='#3B4A42';ctx.font='600 15px "IBM Plex Mono"';spaced(s[2],x,sy+54+68,2.4,'center');});
   // footer
-  const fy=Y+IH-70;ctx.fillStyle=p?'#17211C':'#5A1414';ctx.fillRect(X,fy,IW,70);
+  const fy=Y+IH-70;ctx.fillStyle='#E6E5E0';ctx.fillRect(X,fy,IW,70);
   if(imgs.bfly){const bh=46,bw=imgs.bfly.width*bh/imgs.bfly.height;ctx.drawImage(imgs.bfly,X+40,fy+12,bw,bh);
     ctx.textAlign='left';ctx.font='800 28px "Bricolage Grotesque"';let tx=X+40+bw+10;
-    ctx.fillStyle='#5CC48F';ctx.fillText('Bio',tx,fy+45);tx+=ctx.measureText('Bio').width;
-    ctx.fillStyle='#fff';ctx.fillText('Commons ',tx,fy+45);tx+=ctx.measureText('Commons ').width;
-    ctx.fillStyle='#5DB2E0';ctx.fillText('2026',tx,fy+45);}
-  ctx.fillStyle='#fff';ctx.font='600 22px "IBM Plex Mono"';ctx.textAlign='right';ctx.fillText('@'+D.login,X+IW-40,fy+43);ctx.textAlign='left';
+    ctx.fillStyle='#3F9F70';ctx.fillText('Bio',tx,fy+45);tx+=ctx.measureText('Bio').width;
+    ctx.fillStyle='#17211C';ctx.fillText('Commons ',tx,fy+45);tx+=ctx.measureText('Commons ').width;
+    ctx.fillStyle='#006598';ctx.fillText('2026',tx,fy+45);}
+  ctx.fillStyle='#006598';ctx.font='600 24px "IBM Plex Mono"';ctx.textAlign='right';ctx.fillText('biocommons.in',X+IW-40,fy+44);ctx.textAlign='left';
   ctx.restore();
 }
 
@@ -197,6 +200,17 @@ async function fetchUser(login){
   const j=await r.json();const u=j.results&&j.results[0];if(!u)throw new Error('notfound');
   return {name:(u.name||'').trim()||u.login,login:u.login,obs:u.observations_count,ids:u.identifications_count,species:u.species_count,icon:u.icon_url};
 }
+function canExport(img){try{const t=document.createElement('canvas');t.width=t.height=4;const c=t.getContext('2d');c.drawImage(img,0,0,4,4);t.toDataURL();return true;}catch(_){return false;}}
+async function loadProfilePhoto(icon){
+  // iNaturalist API gives icon_url (usually .../medium.jpg). Try the largest sizes first.
+  const sizes=['original','large','medium'].map(sz=>icon.replace(/\/(thumb|mini|medium|small|large|original)\.(jpe?g|png|gif)/i,'/'+sz+'.$2'));
+  const uniq=[...new Set([...sizes,icon])];
+  const tries=[];
+  uniq.forEach(u=>tries.push(u));                                             // straight from iNaturalist
+  uniq.forEach(u=>tries.push('https://wsrv.nl/?url='+encodeURIComponent(u)+'&w=700&h=700&fit=cover&a=attention')); // same photo through a CORS-friendly image proxy
+  for(const u of tries){try{const img=await loadImg(u,true);if(img.width>8&&canExport(img))return img;}catch(_){}}
+  return null;
+}
 function setMsg(t,err){const m=$('msg');m.textContent=t;m.className='msg'+(err?' err':'');}
 
 async function make(e){
@@ -207,10 +221,7 @@ async function make(e){
   try{
     await ready;
     data=await fetchUser(login);photo=null;
-    if(data.icon){
-      const big=data.icon.replace(/\/(thumb|medium|small)\.(jpe?g|png|gif)/i,'/original.$2');
-      try{photo=await loadImg(big,true);}catch(_){try{photo=await loadImg(data.icon,true);}catch(__){photo=null;}}
-    }
+    if(data.icon){setMsg('Loading your iNaturalist profile photo…');photo=await loadProfilePhoto(data.icon);}
     draw();
     try{cv.toDataURL();}catch(_){photo=null;draw();}
     $('after').hidden=false;
